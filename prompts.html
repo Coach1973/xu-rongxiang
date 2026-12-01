@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐榮祥個人品牌頁・出圖清單</title>
+<style>
+body{font-family:"Noto Sans TC",sans-serif;font-size:20px;line-height:1.7;color:#22303c;background:#faf6ee;margin:0;padding:32px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:30px;color:#16283f}
+h2{font-size:24px;color:#16283f;margin-top:40px}
+.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:12px;padding:20px 24px;margin:18px 0}
+.card p{margin:8px 0}
+.label{font-weight:700;color:#8a6420}
+button{font-size:19px;font-family:inherit;background:#b98a2f;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;margin:6px 6px 0 0}
+button:hover{background:#8a6420}
+pre{background:#16283f;color:#e9e2cf;padding:20px;border-radius:12px;overflow:auto;font-size:16px}
+img{max-width:100%;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>徐榮祥個人品牌頁・出圖清單</h1>
+<p>總共 8 張。</p>
+<p><span class="label">這一頁的性質：</span>已故科學家徐榮祥（1958–2015）的傳承／紀念性質個人品牌頁，給關心再生醫學、燒傷治療與中醫藥的讀者看，想讓人感到莊重、溫暖、敬意與希望。</p>
+<p><span class="label">所以畫風選：</span>莊重溫暖的水彩風，配色取自他的世界——芝麻金、藥草綠、深墨藍、暖紙白；因為他的研究取材芝麻油與中藥材，場景是燒傷病房、實驗室與大學校園，水彩的柔光最能承載紀念的溫度。</p>
+<button onclick="copyAll()">一鍵複製整份清單</button>
+<div id="list"></div>
+<h2>images.json</h2>
+<pre id="jsonPre"></pre>
+</div>
+<script>
+const IMAGES = [
+{"id":"IMG-001","file":"images/IMG-001.webp","section":"開場主視覺背景","type":"概念","ratio":"16:9","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，16:9 寬幅構圖。場景：清晨陽光灑進燒傷病房，窗邊一株嫩葉在晨光中舒展，新生的皮膚如嫩葉般柔軟透亮，病床旁放著芝麻與中藥材，畫面寧靜、充滿希望與敬意。圖中不出現任何人物臉孔，不出現任何文字、數字、浮水印、商標。","caption":"燒傷病房晨光，皮膚如嫩葉新生","alt":"燒傷病房晨光，窗邊嫩葉舒展、桌上放著芝麻與中藥材的水彩插畫"},
+{"id":"IMG-002","file":"images/IMG-002.webp","section":"專長大卡・MEBT／MEBO","type":"概念","ratio":"4:3","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，4:3 構圖。場景：桌面上整齊擺放著芝麻油、黃連、黃柏、黃芩等傳統中藥材，一只素雅的藥膏罐置於中央，溫暖的金色光線灑在藥材上，呈現傳統中醫藥的質樸與厚重。圖中不出現任何人物，不出現任何文字、數字、浮水印、商標。","caption":"芝麻油與黃連、黃柏、黃芩等中藥材，濕潤燒傷膏","alt":"芝麻油與黃連、黃柏、黃芩等中藥材，素雅藥膏罐置於中央的水彩插畫"},
+{"id":"IMG-003","file":"images/IMG-003.webp","section":"專長小卡・潛能再生細胞","type":"概念","ratio":"4:3","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，4:3 構圖。場景：深墨藍的背景中，一顆沉睡的細胞被一道溫暖的金光輕輕喚醒，細胞周圍浮現細小的金色光點，象徵沉睡的潛能被激活。圖中不出現任何人物，不出現任何文字、數字、浮水印、商標。","caption":"沉睡的細胞被金光喚醒","alt":"深墨藍背景中沉睡的細胞被一道金光喚醒的水彩插畫"},
+{"id":"IMG-004","file":"images/IMG-004.webp","section":"專長小卡・HBRRS","type":"概念","ratio":"4:3","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，4:3 構圖。場景：一個人的人體輪廓剪影靜靜站立，身體裡各個器官的位置如一盞盞小燈依次亮起暖金色的光，背景是柔和的暖紙白與藥草綠，象徵人體各器官都蘊藏再生的潛能。圖中不出現真實人臉，不出現任何文字、數字、浮水印、商標。","caption":"人體輪廓中各器官如燈亮起","alt":"人體輪廓剪影中各器官如燈亮起暖金色光芒的水彩插畫"},
+{"id":"IMG-005","file":"images/IMG-005.webp","section":"專長小卡・國際救援","type":"概念","ratio":"4:3","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，4:3 構圖。場景：桌面上放著一只古樸的地球儀與一只醫療包，一條溫暖的金色路線從地球儀上的中國出發，越過海洋連向遠方，象徵跨越國界的醫療救援之路。圖中不出現任何人物、不出現真實病人，不出現任何文字、數字、浮水印、商標。","caption":"地球儀與醫療包，救援之路越過海洋","alt":"古樸地球儀與醫療包，金色路線越過海洋連向遠方的水彩插畫"},
+{"id":"IMG-006","file":"images/IMG-006.webp","section":"生活事蹟時間軸・1977 年","type":"概念","ratio":"4:3","ref":"5.jpg（年輕時期的徐榮祥戶外肖像）","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，4:3 構圖。場景：1977 年，一位年輕的醫學院學生站在青島醫學院的校園裡，手中抱著醫學課本，目光堅定地望向遠方，身後是校園的綠樹與晨光，象徵一位出身貧寒農家的青年踏上行醫之路。請依照參考照片中人物的長相描繪這位年輕人：短黑髮、戴眼鏡、深色西裝。圖中不出現任何文字、數字、浮水印、商標。","caption":"1977 年青島醫學院的年輕醫學生","alt":"1977 年的年輕醫學生抱著課本站在青島醫學院校園裡的水彩插畫"},
+{"id":"IMG-007","file":"images/IMG-007.webp","section":"金句區背景","type":"概念","ratio":"16:9","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，16:9 寬幅構圖。場景：深夜的實驗室裡，只有一盞檯燈亮著暖黃色的光，桌上擺著顯微鏡、筆記本與幾味中藥材，窗外是深墨藍的夜色，燈光如一顆不滅的心，象徵數十年如一日的鑽研。圖中不出現任何人物，不出現任何文字、數字、浮水印、商標。","caption":"深夜實驗室裡的一盞燈","alt":"深夜實驗室裡一盞燈亮著，桌上擺著顯微鏡、筆記本與中藥材的水彩插畫"},
+{"id":"IMG-008","file":"images/IMG-008.webp","section":"傳承區","type":"概念","ratio":"16:9","ref":"無","prompt":"莊重溫暖的水彩風格插畫，配色為芝麻金、藥草綠、深墨藍、暖紙白，16:9 寬幅構圖。場景：波士頓的學術校園與加州的陽光交融在同一幅畫面裡，古老的磚紅色校舍、綠樹與金色的陽光並置，象徵學術傳承跨越東西兩岸、生生不息。圖中不出現任何人物，不出現任何文字、數字、浮水印、商標。","caption":"波士頓校園與加州陽光，三所冠名機構的學術傳承","alt":"波士頓紅磚校舍與加州陽光、棕櫚樹交融的水彩插畫，象徵學術傳承"}
+];
+const list = document.getElementById('list');
+IMAGES.forEach(function(im){
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = '<p><span class="label">' + im.id + '・' + im.section + '</span></p>'
+    + '<p>類型：' + im.type + '｜比例：' + im.ratio + '｜參考照片：' + im.ref + '</p>'
+    + '<p>' + im.prompt + '</p>'
+    + '<p>中文說明：' + im.caption + '</p>'
+    + '<p>alt：' + im.alt + '</p>'
+    + '<img src="' + im.file + '" alt="' + im.alt + '">'
+    + '<br><button onclick="copyOne(' + "'" + im.id + "'" + ')">複製這條指令</button>';
+  list.appendChild(d);
+});
+function copyOne(id){
+  const im = IMAGES.find(function(x){ return x.id === id; });
+  navigator.clipboard.writeText(im.prompt);
+}
+function copyAll(){
+  navigator.clipboard.writeText(IMAGES.map(function(im){ return im.id + '・' + im.section + '\n' + im.prompt; }).join('\n\n'));
+}
+document.getElementById('jsonPre').textContent = JSON.stringify(IMAGES, null, 2);
+</script>
+</body>
+</html>
